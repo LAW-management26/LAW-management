@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Reports - LAW Management</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f6fa;margin:0;color:#243247}
+header{background:#12345a;color:white;padding:20px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:20px;box-shadow:0 2px 8px #0001}
+h3{color:#12345a;margin-top:0}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:6px;font-size:15px}
+button{background:#12345a;color:white;border:0;font-weight:bold;cursor:pointer}
+textarea{min-height:80px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#eaf0f7}
+.note{font-size:13px;color:#596579}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#eaf0f7;padding:15px;border-radius:8px}
+.stat strong{display:block;font-size:23px;color:#12345a}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>School Reports Management</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>Report Overview</h3>
+<div class="summary">
+<div class="stat"><strong id="totalReports">0</strong>Total Reports</div>
+<div class="stat"><strong id="pendingReports">0</strong>Pending Review</div>
+<div class="stat"><strong id="approvedReports">0</strong>Approved</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Generate School Report</h3>
+
+<form id="reportForm">
+<input id="reportTitle" placeholder="Report Title" required>
+
+<select id="reportType" required>
+<option value="">Select Report Category</option>
+<option>Student Academic Performance</option>
+<option>Student Attendance</option>
+<option>Teacher Performance</option>
+<option>School Fees and Finance</option>
+<option>School Activities</option>
+<option>School Administration</option>
+<option>Other</option>
+</select>
+
+<input id="className" placeholder="Class or Department (if applicable)">
+
+<label>Reporting Period Start</label>
+<input id="startDate" type="date" required>
+
+<label>Reporting Period End</label>
+<input id="endDate" type="date" required>
+
+<textarea id="reportSummary" placeholder="Enter report summary and findings" required></textarea>
+
+<input id="preparedBy" placeholder="Prepared By" required>
+
+<button type="submit">Submit Report for Review</button>
+</form>
+</div>
+
+<div class="card">
+<h3>School Reports Register</h3>
+<p class="note">The Principal may review reports and make recommendations. The School Administrator retains final approval and publication authority.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Report Title</th>
+<th>Category</th>
+<th>Class/Department</th>
+<th>Period</th>
+<th>Prepared By</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="reportList">
+<tr><td colspan="6">No reports submitted yet.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</main>
+
+<script>
+let reports=[];
+
+document.getElementById("reportForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const start=document.getElementById("startDate").value;
+const end=document.getElementById("endDate").value;
+
+if(end<start){
+alert("End date cannot be earlier than start date.");
+return;
+}
+
+const report={
+title:document.getElementById("reportTitle").value,
+type:document.getElementById("reportType").value,
+department:document.getElementById("className").value || "All School",
+start:start,
+end:end,
+summary:document.getElementById("reportSummary").value,
+preparedBy:document.getElementById("preparedBy").value,
+status:"Pending Review"
+};
+
+reports.push(report);
+displayReports();
+this.reset();
+});
+
+function displayReports(){
+const list=document.getElementById("reportList");
+list.innerHTML="";
+
+reports.forEach(function(report){
+const row=document.createElement("tr");
+
+[
+report.title,
+report.type,
+report.department,
+report.start+" to "+report.end,
+report.preparedBy,
+report.status
+].forEach(function(value){
+const cell=document.createElement("td");
+cell.textContent=value;
+row.appendChild(cell);
+});
+
+list.appendChild(row);
+});
+
+document.getElementById("totalReports").textContent=reports.length;
+document.getElementById("pendingReports").textContent=
+reports.filter(r=>r.status==="Pending Review").length;
+document.getElementById("approvedReports").textContent=
+reports.filter(r=>r.status==="Approved").length;
+}
+</script>
+
+</body>
+</html>
