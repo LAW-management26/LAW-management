@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Discipline - LAW Management</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f6fa;margin:0;color:#243247}
+header{background:#12345a;color:white;padding:20px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:20px;box-shadow:0 2px 8px #0001}
+h3{color:#12345a;margin-top:0}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:6px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{background:#12345a;color:white;border:0;font-weight:bold;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#eaf0f7}
+.note{font-size:13px;color:#596579}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>Student Discipline Management</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>Report a Student Incident</h3>
+
+<form id="disciplineForm">
+<input id="studentId" placeholder="Student ID" required>
+<input id="studentName" placeholder="Student Full Name" required>
+<input id="className" placeholder="Student Class" required>
+
+<select id="incidentType" required>
+<option value="">Select Incident Type</option>
+<option>Misconduct</option>
+<option>Bullying</option>
+<option>Fighting</option>
+<option>Disobedience</option>
+<option>Absenteeism</option>
+<option>Damage to School Property</option>
+<option>Other</option>
+</select>
+
+<input id="incidentDate" type="date" required>
+
+<textarea id="description" placeholder="Describe the incident objectively" required></textarea>
+
+<textarea id="action" placeholder="Action taken or recommended" required></textarea>
+
+<input id="reportedBy" placeholder="Reported By (Name and Role)" required>
+
+<button type="submit">Submit Discipline Report</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Discipline Records</h3>
+<p class="note">Discipline records are confidential. Only authorized school personnel should access them. The Principal may review reports and recommend action. The School Administrator retains final approval authority.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Student ID</th>
+<th>Student Name</th>
+<th>Class</th>
+<th>Incident</th>
+<th>Date</th>
+<th>Reported By</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="recordList">
+<tr><td colspan="7">No discipline reports submitted.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</main>
+
+<script>
+let disciplineRecords=[];
+
+document.getElementById("disciplineForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const report={
+studentId:document.getElementById("studentId").value,
+studentName:document.getElementById("studentName").value,
+className:document.getElementById("className").value,
+incidentType:document.getElementById("incidentType").value,
+incidentDate:document.getElementById("incidentDate").value,
+description:document.getElementById("description").value,
+action:document.getElementById("action").value,
+reportedBy:document.getElementById("reportedBy").value,
+status:"Pending Review"
+};
+
+disciplineRecords.push(report);
+displayRecords();
+this.reset();
+});
+
+function displayRecords(){
+const list=document.getElementById("recordList");
+list.innerHTML="";
+
+disciplineRecords.forEach(function(report){
+const row=document.createElement("tr");
+
+[
+report.studentId,
+report.studentName,
+report.className,
+report.incidentType,
+report.incidentDate,
+report.reportedBy,
+report.status
+].forEach(function(value){
+const cell=document.createElement("td");
+cell.textContent=value;
+row.appendChild(cell);
+});
+
+list.appendChild(row);
+});
+}
+</script>
+
+</body>
+</html>
