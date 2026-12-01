@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent and Guardian Management - LAW Management</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f6fa;margin:0;color:#243247}
+header{background:#12345a;color:white;padding:20px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:20px;box-shadow:0 2px 8px #0001}
+h3{color:#12345a;margin-top:0}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:6px;font-size:15px}
+button{background:#12345a;color:white;border:0;font-weight:bold}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#eaf0f7}
+.note{font-size:13px;color:#596579}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>Parent and Guardian Management</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>Register Parent or Guardian</h3>
+
+<form id="parentForm">
+<input id="parentId" placeholder="Parent/Guardian ID" required>
+<input id="parentName" placeholder="Full Name" required>
+
+<select id="relationship" required>
+<option value="">Relationship to Student</option>
+<option>Father</option>
+<option>Mother</option>
+<option>Guardian</option>
+<option>Other</option>
+</select>
+
+<input id="studentId" placeholder="Student ID" required>
+<input id="studentName" placeholder="Student Full Name" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
+<input id="email" type="email" placeholder="Email Address">
+<input id="address" placeholder="Residential Address" required>
+
+<select id="emergency" required>
+<option value="">Emergency Contact?</option>
+<option>Yes</option>
+<option>No</option>
+</select>
+
+<button type="submit">Register Parent/Guardian</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Parent and Guardian Records</h3>
+<p class="note">New records remain pending until reviewed. The School Administrator has final approval authority.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Parent ID</th>
+<th>Name</th>
+<th>Relationship</th>
+<th>Student</th>
+<th>Phone</th>
+<th>Emergency Contact</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="parentList">
+<tr><td colspan="7">No records registered yet.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</main>
+
+<script>
+let parentRecords = [];
+
+document.getElementById("parentForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const parent={
+id:document.getElementById("parentId").value,
+name:document.getElementById("parentName").value,
+relationship:document.getElementById("relationship").value,
+studentId:document.getElementById("studentId").value,
+studentName:document.getElementById("studentName").value,
+phone:document.getElementById("phone").value,
+email:document.getElementById("email").value,
+address:document.getElementById("address").value,
+emergency:document.getElementById("emergency").value,
+status:"Pending Approval"
+};
+
+parentRecords.push(parent);
+displayParents();
+this.reset();
+});
+
+function displayParents(){
+const list=document.getElementById("parentList");
+list.innerHTML="";
+
+parentRecords.forEach(function(parent){
+const row=document.createElement("tr");
+
+[
+parent.id,
+parent.name,
+parent.relationship,
+parent.studentName+" ("+parent.studentId+")",
+parent.phone,
+parent.emergency,
+parent.status
+].forEach(function(value){
+const cell=document.createElement("td");
+cell.textContent=value;
+row.appendChild(cell);
+});
+
+list.appendChild(row);
+});
+}
+</script>
+
+</body>
+</html>
