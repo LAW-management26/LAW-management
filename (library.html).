@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Management - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.record {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>School Library Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Register New Book</h3>
+
+<form id="bookForm">
+
+<input id="title"
+placeholder="Book Title" required>
+
+<input id="author"
+placeholder="Author Name" required>
+
+<input id="category"
+placeholder="Book Category" required>
+
+<input id="quantity"
+type="number" min="1"
+placeholder="Number of Copies" required>
+
+<button type="submit">Register Book</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>Borrow a Book</h3>
+
+<form id="borrowForm">
+
+<select id="bookSelect" required>
+<option value="">Select Book</option>
+</select>
+
+<input id="borrower"
+placeholder="Student Full Name" required>
+
+<input id="studentID"
+placeholder="Student Registration Number" required>
+
+<input id="borrowDate"
+type="date" required>
+
+<input id="returnDate"
+type="date" required>
+
+<button type="submit">Record Borrowing</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>Book Inventory</h3>
+<div id="bookList">
+No books registered.
+</div>
+</div>
+
+<div class="card">
+<h3>Borrowing Records</h3>
+<div id="borrowList">
+No borrowing records available.
+</div>
+</div>
+
+</div>
+
+<script>
+let books = [];
+let borrowings = [];
+
+const bookForm = document.getElementById("bookForm");
+const borrowForm = document.getElementById("borrowForm");
+
+bookForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const book = {
+    id: "BOOK-" + Date.now(),
+    title: document.getElementById("title").value,
+    author: document.getElementById("author").value,
+    category: document.getElementById("category").value,
+    quantity: Number(document.getElementById("quantity").value),
+    available: Number(document.getElementById("quantity").value)
+  };
+
+  books.push(book);
+  displayBooks();
+  bookForm.reset();
+});
+
+borrowForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const bookID = document.getElementById("bookSelect").value;
+  const book = books.find(item => item.id === bookID);
+
+  if (!book || book.available < 1) {
+    alert("This book is not available.");
+    return;
+  }
+
+  const borrowDate = document.getElementById("borrowDate").value;
+  const returnDate = document.getElementById("returnDate").value;
+
+  if (returnDate <= borrowDate) {
+    alert("Return date must be after borrowing date.");
+    return;
+  }
+
+  const record = {
+    bookID: book.id,
+    title: book.title,
+    borrower: document.getElementById("borrower").value,
+    studentID: document.getElementById("studentID").value,
+    borrowDate: borrowDate,
+    returnDate: returnDate,
+    status: "Borrowed"
+  };
+
+  borrowings.push(record);
+  book.available--;
+
+  displayBooks();
+  displayBorrowings();
+  borrowForm.reset();
+});
+
+function displayBooks() {
+  const list = document.getElementById("bookList");
+  const select = document.getElementById("bookSelect");
+
+  list.innerHTML = "";
+  select.innerHTML = '<option value="">Select Book</option>';
+
+  books.forEach(book => {
+    const div = document.createElement("div");
+    div.className = "record";
+
+    const heading = document.createElement("strong");
+    heading.textContent = book.title;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Author: " + book.author +
+      " | Category: " + book.category +
+      " | Available: " + book.available +
+      "/" + book.quantity;
+
+    div.append(heading, details);
+    list.appendChild(div);
+
+    const option = document.createElement("option");
+    option.value = book.id;
+    option.textContent = book.title +
+      " (" + book.available + " available)";
+
+    option.disabled = book.available < 1;
+    select.appendChild(option);
+  });
+}
+
+function displayBorrowings() {
+  const list = document.getElementById("borrowList");
+  list.innerHTML = "";
+
+  borrowings.forEach((record, index) => {
+    const div = document.createElement("div");
+    div.className = "record";
+
+    const heading = document.createElement("strong");
+    heading.textContent = record.title;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Student: " + record.borrower +
+      " | ID: " + record.studentID;
+
+    const dates = document.createElement("p");
+    dates.textContent =
+      "Borrowed: " + record.borrowDate +
+      " | Due: " + record.returnDate;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + record.status;
+
+    const button = document.createElement("button");
+    button.textContent = "Mark as Returned";
+
+    button.onclick = function() {
+      if (record.status === "Returned") return;
+
+      record.status = "Returned";
+
+      const book = books.find(item => item.id === record.bookID);
+      if (book) book.available++;
+
+      displayBooks();
+      displayBorrowings();
+    };
+
+    div.append(heading, details, dates, status, button);
+    list.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
