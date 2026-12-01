@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAW Management - Principal Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+header {
+  background: #12336b;
+  color: white;
+  padding: 22px;
+}
+header h2 { margin: 0; }
+.container { padding: 20px; }
+.welcome, .card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px #0001;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+}
+.card h3 { color: #12336b; }
+.card p { color: #64748b; }
+button {
+  background: #12336b;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 15px;
+}
+.notice {
+  background: #e0ecff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+#message {
+  padding: 12px;
+  color: #12336b;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>LAW MANAGEMENT</h2>
+  <p>Principal Dashboard</p>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>Welcome, Principal</h2>
+    <p>School oversight and academic administration.</p>
+  </section>
+
+  <h2>Principal Management Center</h2>
+
+  <div class="grid">
+
+    <section class="card">
+      <h3>Teachers</h3>
+      <p>View and monitor teacher accounts.</p>
+      <button onclick="openModule('Teacher Records')">View</button>
+    </section>
+
+    <section class="card">
+      <h3>Students</h3>
+      <p>View student accounts and records.</p>
+      <button onclick="openModule('Student Records')">View</button>
+    </section>
+
+    <section class="card">
+      <h3>Attendance</h3>
+      <p>Monitor student and teacher attendance.</p>
+      <button onclick="openModule('Attendance')">View</button>
+    </section>
+
+    <section class="card">
+      <h3>Examinations</h3>
+      <p>Oversee examination activities.</p>
+      <button onclick="openModule('Examinations')">View</button>
+    </section>
+
+    <section class="card">
+      <h3>Academic Results</h3>
+      <p>Review academic performance.</p>
+      <button onclick="openModule('Academic Results')">View</button>
+    </section>
+
+    <section class="card">
+      <h3>School Reports</h3>
+      <p>Review school performance reports.</p>
+      <button onclick="openModule('School Reports')">View</button>
+    </section>
+
+  </div>
+
+  <section class="notice">
+    <h3>Principal's Access Restrictions</h3>
+    <p>
+      The Principal can view teacher and student accounts
+      and monitor school operations.
+    </p>
+    <p>
+      Administrator-only settings remain restricted.
+      Final publication approval belongs to the
+      School Administrator.
+    </p>
+  </section>
+
+  <p id="message"></p>
+
+</main>
+
+<script>
+function openModule(name) {
+  document.getElementById("message").textContent =
+    name + " will be connected to the school database during backend development.";
+}
+</script>
+
+</body>
+</html>
