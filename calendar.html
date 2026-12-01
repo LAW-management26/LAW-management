@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Calendar - LAW Management</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f6fa;margin:0;color:#243247}
+header{background:#12345a;color:white;padding:20px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:20px;box-shadow:0 2px 8px #0001}
+h3{color:#12345a;margin-top:0}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:6px;font-size:15px}
+button{background:#12345a;color:white;border:0;font-weight:bold;cursor:pointer}
+textarea{min-height:75px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#eaf0f7}
+.note{font-size:13px;color:#596579}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>School Calendar Management</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>Academic Year Setup</h3>
+<form id="yearForm">
+<input id="yearName" placeholder="Academic Year (e.g. 2026–2027)" required>
+<label>Opening Date</label>
+<input id="openingDate" type="date" required>
+<label>Closing Date</label>
+<input id="closingDate" type="date" required>
+<button type="submit">Save Academic Year</button>
+</form>
+<p id="yearDisplay" class="note">No academic year saved yet.</p>
+</div>
+
+<div class="card">
+<h3>Add School Calendar Event</h3>
+<form id="eventForm">
+<input id="eventTitle" placeholder="Event Title" required>
+
+<select id="eventType" required>
+<option value="">Select Event Type</option>
+<option>Examination</option>
+<option>Holiday</option>
+<option>School Activity</option>
+<option>Meeting</option>
+<option>School Opening</option>
+<option>School Closing</option>
+<option>Other</option>
+</select>
+
+<label>Event Date</label>
+<input id="eventDate" type="date" required>
+
+<label>End Date (optional)</label>
+<input id="endDate" type="date">
+
+<textarea id="eventDescription" placeholder="Event description or additional information"></textarea>
+
+<button type="submit">Add Calendar Event</button>
+</form>
+</div>
+
+<div class="card">
+<h3>School Calendar Events</h3>
+<p class="note">Events remain pending until reviewed. The Principal may review and recommend changes. The School Administrator has final approval and publication authority.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Type</th>
+<th>Start Date</th>
+<th>End Date</th>
+<th>Description</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="eventList">
+<tr><td colspan="6">No calendar events added.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</main>
+
+<script>
+let calendarEvents=[];
+let academicYear=null;
+
+document.getElementById("yearForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("yearName").value;
+const opening=document.getElementById("openingDate").value;
+const closing=document.getElementById("closingDate").value;
+
+if(closing<=opening){
+alert("Closing date must be after opening date.");
+return;
+}
+
+academicYear={name,opening,closing};
+
+document.getElementById("yearDisplay").textContent=
+"Academic Year: "+name+" | Opens: "+opening+" | Closes: "+closing;
+});
+
+document.getElementById("eventForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const start=document.getElementById("eventDate").value;
+const end=document.getElementById("endDate").value;
+
+if(end && end<start){
+alert("End date cannot be earlier than start date.");
+return;
+}
+
+const event={
+title:document.getElementById("eventTitle").value,
+type:document.getElementById("eventType").value,
+date:start,
+endDate:end || "Not specified",
+description:document.getElementById("eventDescription").value || "No description",
+status:"Pending Review"
+};
+
+calendarEvents.push(event);
+displayEvents();
+this.reset();
+});
+
+function displayEvents(){
+const list=document.getElementById("eventList");
+list.innerHTML="";
+
+calendarEvents.sort((a,b)=>a.date.localeCompare(b.date));
+
+calendarEvents.forEach(function(event){
+const row=document.createElement("tr");
+
+[
+event.title,
+event.type,
+event.date,
+event.endDate,
+event.description,
+event.status
+].forEach(function(value){
+const cell=document.createElement("td");
+cell.textContent=value;
+row.appendChild(cell);
+});
+
+list.appendChild(row);
+});
+}
+</script>
+
+</body>
+</html>
