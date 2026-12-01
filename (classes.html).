@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classes Management - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f0f4f8;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.class-item {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>School Classes Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Add New Class</h3>
+
+<form id="classForm">
+<input type="text" id="className"
+placeholder="Class Name (e.g. Grade 7)" required>
+
+<select id="classLevel" required>
+<option value="">Select Level</option>
+<option>Kindergarten</option>
+<option>Elementary</option>
+<option>Junior High School</option>
+<option>Senior High School</option>
+</select>
+
+<input type="text" id="classTeacher"
+placeholder="Class Teacher's Name" required>
+
+<button type="submit">Add Class</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Registered Classes</h3>
+<div id="classList">
+<p>No classes added yet.</p>
+</div>
+</div>
+
+</div>
+
+<script>
+const form = document.getElementById("classForm");
+const classList = document.getElementById("classList");
+let classes = [];
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("className").value;
+  const level = document.getElementById("classLevel").value;
+  const teacher = document.getElementById("classTeacher").value;
+
+  classes.push({name, level, teacher});
+  displayClasses();
+  form.reset();
+});
+
+function displayClasses() {
+  classList.innerHTML = "";
+
+  classes.forEach(function(item) {
+    const div = document.createElement("div");
+    div.className = "class-item";
+
+    const heading = document.createElement("strong");
+    heading.textContent = item.name;
+
+    const details = document.createElement("p");
+    details.textContent = "Level: " + item.level +
+      " | Teacher: " + item.teacher;
+
+    div.appendChild(heading);
+    div.appendChild(details);
+    classList.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
