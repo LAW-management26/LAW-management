@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcements - LAW Management</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+textarea {
+  min-height: 110px;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.record {
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+.pending {
+  color: #b36b00;
+  font-weight: bold;
+}
+.approved {
+  color: green;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>School Announcements & Notifications</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Create Announcement</h3>
+
+<form id="announcementForm">
+
+<input id="title"
+placeholder="Announcement Title" required>
+
+<select id="target" required>
+<option value="">Select Audience</option>
+<option>Everyone</option>
+<option>Teachers</option>
+<option>Students</option>
+<option>Parents</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<textarea id="message"
+placeholder="Write announcement details..."
+required></textarea>
+
+<label>Publication Date</label>
+<input id="publishDate" type="date" required>
+
+<label>Expiry Date</label>
+<input id="expiryDate" type="date" required>
+
+<button type="submit">
+Submit for Review
+</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>Announcement Records</h3>
+<div id="announcementList">
+No announcements available.
+</div>
+</div>
+
+</div>
+
+<script>
+let announcements = [];
+
+document.getElementById("announcementForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const publishDate =
+    document.getElementById("publishDate").value;
+
+  const expiryDate =
+    document.getElementById("expiryDate").value;
+
+  if (expiryDate < publishDate) {
+    alert("Expiry date cannot be before publication date.");
+    return;
+  }
+
+  const announcement = {
+    id: "ANN-" + Date.now(),
+    title: document.getElementById("title").value,
+    target: document.getElementById("target").value,
+    message: document.getElementById("message").value,
+    publishDate: publishDate,
+    expiryDate: expiryDate,
+    status: "Pending Principal Review"
+  };
+
+  announcements.push(announcement);
+
+  displayAnnouncements();
+  this.reset();
+});
+
+function displayAnnouncements() {
+  const list =
+    document.getElementById("announcementList");
+
+  list.innerHTML = "";
+
+  announcements.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "record";
+
+    const heading = document.createElement("strong");
+    heading.textContent = item.title;
+
+    const audience = document.createElement("p");
+    audience.textContent = "Audience: " + item.target;
+
+    const message = document.createElement("p");
+    message.textContent = item.message;
+
+    const dates = document.createElement("p");
+    dates.textContent =
+      "Publication: " + item.publishDate +
+      " | Expiry: " + item.expiryDate;
+
+    const status = document.createElement("p");
+    status.className = "pending";
+    status.textContent = "Status: " + item.status;
+
+    div.append(
+      heading, audience, message, dates, status
+    );
+
+    list.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
