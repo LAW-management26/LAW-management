@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Fees & Payments - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.record {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+.summary {
+  font-weight: bold;
+  color: #12345a;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>School Fees & Payments Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Record Student Fees</h3>
+
+<form id="feeForm">
+
+<input id="studentName"
+placeholder="Student Full Name" required>
+
+<input id="studentID"
+placeholder="Student Registration Number" required>
+
+<select id="className" required>
+<option value="">Select Class</option>
+<option>Kindergarten</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<select id="feeType" required>
+<option value="">Select Fee Type</option>
+<option>Tuition</option>
+<option>Registration</option>
+<option>Examination</option>
+<option>Development</option>
+<option>Other Fees</option>
+</select>
+
+<input id="totalFee"
+type="number" min="0" step="0.01"
+placeholder="Total School Fees (USD)" required>
+
+<input id="amountPaid"
+type="number" min="0" step="0.01"
+placeholder="Amount Paid (USD)" required>
+
+<select id="paymentMethod" required>
+<option value="">Payment Method</option>
+<option>Cash</option>
+<option>Mobile Money</option>
+<option>Bank Transfer</option>
+</select>
+
+<input id="paymentDate"
+type="date" required>
+
+<button type="submit">Record Payment</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>Financial Summary</h3>
+<p class="summary" id="totalCollected">
+Total Collected: $0.00
+</p>
+<p class="summary" id="totalOutstanding">
+Outstanding Balance: $0.00
+</p>
+</div>
+
+<div class="card">
+<h3>Student Payment Records</h3>
+<div id="paymentList">
+No payment records available.
+</div>
+</div>
+
+</div>
+
+<script>
+let payments = [];
+
+document.getElementById("feeForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const totalFee = Number(
+    document.getElementById("totalFee").value
+  );
+
+  const amountPaid = Number(
+    document.getElementById("amountPaid").value
+  );
+
+  if (amountPaid > totalFee) {
+    alert("Payment cannot exceed total school fees.");
+    return;
+  }
+
+  const payment = {
+    receipt: "LAW-RCPT-" + Date.now(),
+    student: document.getElementById("studentName").value,
+    studentID: document.getElementById("studentID").value,
+    className: document.getElementById("className").value,
+    feeType: document.getElementById("feeType").value,
+    totalFee: totalFee,
+    amountPaid: amountPaid,
+    balance: totalFee - amountPaid,
+    method: document.getElementById("paymentMethod").value,
+    date: document.getElementById("paymentDate").value
+  };
+
+  payments.push(payment);
+  displayPayments();
+  this.reset();
+});
+
+function displayPayments() {
+  const list = document.getElementById("paymentList");
+  list.innerHTML = "";
+
+  let collected = 0;
+  let outstanding = 0;
+
+  payments.forEach(payment => {
+    collected += payment.amountPaid;
+    outstanding += payment.balance;
+
+    const div = document.createElement("div");
+    div.className = "record";
+
+    const heading = document.createElement("strong");
+    heading.textContent = payment.student;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Student ID: " + payment.studentID +
+      " | Class: " + payment.className +
+      " | Fee: " + payment.feeType;
+
+    const amounts = document.createElement("p");
+    amounts.textContent =
+      "Paid: $" + payment.amountPaid.toFixed(2) +
+      " | Balance: $" + payment.balance.toFixed(2);
+
+    const receipt = document.createElement("p");
+    receipt.textContent =
+      "Receipt: " + payment.receipt;
+
+    div.append(heading, details, amounts, receipt);
+    list.appendChild(div);
+  });
+
+  document.getElementById("totalCollected")
+    .textContent = "Total Collected: $" +
+    collected.toFixed(2);
+
+  document.getElementById("totalOutstanding")
+    .textContent = "Outstanding Balance: $" +
+    outstanding.toFixed(2);
+}
+</script>
+
+</body>
+</html>
