@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Management - LAW Management</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f6fa;margin:0;color:#243247}
+header{background:#12345a;color:white;padding:20px}
+header h2{margin:0}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:20px;box-shadow:0 2px 8px #0001}
+h3{color:#12345a;margin-top:0}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:6px;font-size:15px}
+button{background:#12345a;color:white;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#1c527f}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#eaf0f7}
+.table-wrap{overflow-x:auto}
+.status{font-weight:bold;color:#b36b00}
+.note{color:#596579;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>Staff Management Portal</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>Register Non-Teaching Staff</h3>
+
+<form id="staffForm">
+<input id="name" placeholder="Full Name" required>
+
+<input id="staffId" placeholder="Staff ID" required>
+
+<select id="position" required>
+<option value="">Select Job Title</option>
+<option>Accountant</option>
+<option>Secretary</option>
+<option>Security Officer</option>
+<option>Cleaner</option>
+<option>Administrative Assistant</option>
+<option>IT Officer</option>
+<option>Other</option>
+</select>
+
+<select id="department" required>
+<option value="">Select Department</option>
+<option>Administration</option>
+<option>Finance</option>
+<option>Security</option>
+<option>Maintenance</option>
+<option>Information Technology</option>
+<option>Other</option>
+</select>
+
+<input id="phone" placeholder="Phone Number" required>
+<input id="email" type="email" placeholder="Email Address">
+
+<select id="employment" required>
+<option value="">Employment Status</option>
+<option>Full-Time</option>
+<option>Part-Time</option>
+<option>Contract</option>
+</select>
+
+<button type="submit">Register Staff</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Staff Records</h3>
+<p class="note">New staff records are marked as pending approval. Final approval belongs to the School Administrator.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Staff ID</th>
+<th>Name</th>
+<th>Job Title</th>
+<th>Department</th>
+<th>Phone</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="staffList">
+<tr><td colspan="6">No staff registered yet.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</main>
+
+<script>
+let staffRecords = [];
+
+document.getElementById("staffForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+const staff = {
+id: document.getElementById("staffId").value,
+name: document.getElementById("name").value,
+position: document.getElementById("position").value,
+department: document.getElementById("department").value,
+phone: document.getElementById("phone").value,
+email: document.getElementById("email").value,
+employment: document.getElementById("employment").value,
+status: "Pending Approval"
+};
+
+staffRecords.push(staff);
+displayStaff();
+this.reset();
+});
+
+function displayStaff(){
+const list = document.getElementById("staffList");
+list.innerHTML = "";
+
+staffRecords.forEach(function(staff){
+const row = document.createElement("tr");
+
+[
+staff.id,
+staff.name,
+staff.position,
+staff.department,
+staff.phone,
+staff.status
+].forEach(function(value){
+const cell = document.createElement("td");
+cell.textContent = value;
+row.appendChild(cell);
+});
+
+list.appendChild(row);
+});
+}
+</script>
+
+</body>
+</html>
