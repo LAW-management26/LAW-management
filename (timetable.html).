@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timetable Management - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.record {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>School Timetable Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Create Timetable</h3>
+
+<form id="timetableForm">
+
+<select id="className" required>
+<option value="">Select Class</option>
+<option>Kindergarten</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<select id="day" required>
+<option value="">Select Day</option>
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+</select>
+
+<input id="subject"
+placeholder="Subject Name" required>
+
+<input id="teacher"
+placeholder="Teacher Name" required>
+
+<input id="startTime" type="time" required>
+
+<input id="endTime" type="time" required>
+
+<button type="submit">Add Timetable Period</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>School Timetable</h3>
+
+<select id="filterClass" onchange="displayTimetable()">
+<option value="">All Classes</option>
+<option>Kindergarten</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<div id="timetableList">
+No timetable periods added.
+</div>
+</div>
+
+</div>
+
+<script>
+let timetable = [];
+
+document.getElementById("timetableForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const entry = {
+    className: document.getElementById("className").value,
+    day: document.getElementById("day").value,
+    subject: document.getElementById("subject").value.trim(),
+    teacher: document.getElementById("teacher").value.trim(),
+    start: document.getElementById("startTime").value,
+    end: document.getElementById("endTime").value
+  };
+
+  if (entry.end <= entry.start) {
+    alert("End time must be after start time.");
+    return;
+  }
+
+  const conflict = timetable.some(item => {
+    const overlaps =
+      entry.start < item.end && entry.end > item.start;
+
+    const sameClass =
+      entry.className === item.className &&
+      entry.day === item.day;
+
+    const sameTeacher =
+      entry.teacher.toLowerCase() ===
+      item.teacher.toLowerCase() &&
+      entry.day === item.day;
+
+    return overlaps && (sameClass || sameTeacher);
+  });
+
+  if (conflict) {
+    alert("Timetable conflict! Check the class or teacher schedule.");
+    return;
+  }
+
+  timetable.push(entry);
+  displayTimetable();
+  this.reset();
+});
+
+function displayTimetable() {
+  const list = document.getElementById("timetableList");
+  const filter = document.getElementById("filterClass").value;
+
+  list.innerHTML = "";
+
+  const filtered = timetable.filter(item =>
+    !filter || item.className === filter
+  );
+
+  if (filtered.length === 0) {
+    list.textContent = "No timetable periods available.";
+    return;
+  }
+
+  filtered.sort((a, b) =>
+    a.day.localeCompare(b.day) ||
+    a.start.localeCompare(b.start)
+  );
+
+  filtered.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "record";
+
+    const heading = document.createElement("strong");
+    heading.textContent = item.className + " - " + item.day;
+
+    const details = document.createElement("p");
+    details.textContent =
+      item.subject + " | Teacher: " + item.teacher;
+
+    const time = document.createElement("p");
+    time.textContent = item.start + " - " + item.end;
+
+    div.append(heading, details, time);
+    list.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
