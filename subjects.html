@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subjects & Departments - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f0f4f8;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 18px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.item {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+.status {
+  color: #b36b00;
+  font-weight: bold;
+}
+.approved {
+  color: green;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>Subjects & Departments Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Create Department</h3>
+<form id="departmentForm">
+<input id="departmentName"
+placeholder="Department Name" required>
+<button type="submit">Add Department</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Add New Subject</h3>
+<form id="subjectForm">
+<input id="subjectName"
+placeholder="Subject Name" required>
+
+<select id="departmentSelect" required>
+<option value="">Select Department</option>
+</select>
+
+<button type="submit">Submit Subject</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Departments</h3>
+<div id="departmentList">
+No departments added.
+</div>
+</div>
+
+<div class="card">
+<h3>Subjects & Approval</h3>
+<div id="subjectList">
+No subjects added.
+</div>
+</div>
+
+</div>
+
+<script>
+let departments = [];
+let subjects = [];
+
+const departmentForm =
+document.getElementById("departmentForm");
+
+const subjectForm =
+document.getElementById("subjectForm");
+
+departmentForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name =
+  document.getElementById("departmentName").value.trim();
+
+  departments.push({
+    name: name,
+    status: "Pending Approval"
+  });
+
+  departmentForm.reset();
+  displayDepartments();
+});
+
+subjectForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name =
+  document.getElementById("subjectName").value.trim();
+
+  const department =
+  document.getElementById("departmentSelect").value;
+
+  subjects.push({
+    name: name,
+    department: department,
+    status: "Pending Approval"
+  });
+
+  subjectForm.reset();
+  displaySubjects();
+});
+
+function displayDepartments() {
+  const list = document.getElementById("departmentList");
+  const select = document.getElementById("departmentSelect");
+
+  list.innerHTML = "";
+  select.innerHTML = '<option value="">Select Department</option>';
+
+  departments.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = item.name + " - " + item.status;
+    list.appendChild(div);
+
+    const option = document.createElement("option");
+    option.value = item.name;
+    option.textContent = item.name;
+    select.appendChild(option);
+  });
+}
+
+function displaySubjects() {
+  const list = document.getElementById("subjectList");
+  list.innerHTML = "";
+
+  subjects.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+
+    const details = document.createElement("p");
+    details.textContent = "Department: " + item.department;
+
+    const status = document.createElement("p");
+    status.className = item.status === "Approved"
+      ? "approved" : "status";
+    status.textContent = item.status;
+
+    const button = document.createElement("button");
+    button.textContent = "Approve (Demo)";
+    button.onclick = function() {
+      subjects[index].status = "Approved";
+      displaySubjects();
+    };
+
+    div.append(name, details, status, button);
+    list.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
