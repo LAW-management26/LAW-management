@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Registration - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.teacher {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>Teacher Registration</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Register New Teacher</h3>
+
+<form id="teacherForm">
+
+<input id="firstName"
+placeholder="First Name" required>
+
+<input id="lastName"
+placeholder="Last Name" required>
+
+<input id="email"
+type="email"
+placeholder="Email Address" required>
+
+<input id="phone"
+type="tel"
+placeholder="Phone Number" required>
+
+<input id="address"
+placeholder="Residential Address" required>
+
+<input id="qualification"
+placeholder="Educational Qualification" required>
+
+<input id="experience"
+type="number"
+min="0"
+placeholder="Years of Teaching Experience" required>
+
+<input id="subject"
+placeholder="Subject(s) Taught" required>
+
+<select id="assignedClass" required>
+<option value="">Select Assigned Class</option>
+<option>Kindergarten</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<textarea id="notes"
+placeholder="Additional Information"></textarea>
+
+<button type="submit">Submit Registration</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>Registered Teachers</h3>
+<div id="teacherList">
+No teachers registered yet.
+</div>
+</div>
+
+</div>
+
+<script>
+let teachers = [];
+
+document.getElementById("teacherForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const teacher = {
+    id: "TCH-" + Date.now(),
+    firstName: document.getElementById("firstName").value,
+    lastName: document.getElementById("lastName").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    address: document.getElementById("address").value,
+    qualification: document.getElementById("qualification").value,
+    experience: document.getElementById("experience").value,
+    subject: document.getElementById("subject").value,
+    assignedClass: document.getElementById("assignedClass").value,
+    notes: document.getElementById("notes").value,
+    status: "Pending Approval"
+  };
+
+  teachers.push(teacher);
+  displayTeachers();
+  this.reset();
+});
+
+function displayTeachers() {
+  const list = document.getElementById("teacherList");
+  list.innerHTML = "";
+
+  teachers.forEach(teacher => {
+    const div = document.createElement("div");
+    div.className = "teacher";
+
+    const name = document.createElement("strong");
+    name.textContent =
+      teacher.firstName + " " + teacher.lastName;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Teacher ID: " + teacher.id +
+      " | Subject: " + teacher.subject +
+      " | Class: " + teacher.assignedClass;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + teacher.status;
+
+    div.append(name, details, status);
+    list.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
