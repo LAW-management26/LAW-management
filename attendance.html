@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Management - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.record {
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>Student Attendance Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Record Attendance</h3>
+
+<form id="attendanceForm">
+
+<label>Attendance Date</label>
+<input type="date" id="date" required>
+
+<label>Select Class</label>
+<select id="className" required>
+<option value="">Select Class</option>
+<option>Kindergarten</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<label>Student Name</label>
+<input type="text" id="studentName"
+placeholder="Enter student name" required>
+
+<label>Attendance Status</label>
+<select id="status" required>
+<option value="">Select Status</option>
+<option>Present</option>
+<option>Absent</option>
+<option>Late</option>
+</select>
+
+<button type="submit">Save Attendance</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>Attendance Records</h3>
+<div id="records">
+No attendance records available.
+</div>
+</div>
+
+</div>
+
+<script>
+let attendanceRecords = [];
+
+document.getElementById("attendanceForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const record = {
+    date: document.getElementById("date").value,
+    className: document.getElementById("className").value,
+    studentName: document.getElementById("studentName").value,
+    status: document.getElementById("status").value
+  };
+
+  attendanceRecords.push(record);
+  displayRecords();
+  this.reset();
+});
+
+function displayRecords() {
+  const records = document.getElementById("records");
+  records.innerHTML = "";
+
+  attendanceRecords.forEach(record => {
+    const div = document.createElement("div");
+    div.className = "record";
+
+    const name = document.createElement("strong");
+    name.textContent = record.studentName;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Date: " + record.date +
+      " | Class: " + record.className +
+      " | Status: " + record.status;
+
+    div.append(name, details);
+    records.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
