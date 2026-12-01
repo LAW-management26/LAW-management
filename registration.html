@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.student {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>Student Registration & Enrollment</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Register New Student</h3>
+
+<form id="studentForm">
+
+<input id="firstName"
+placeholder="First Name" required>
+
+<input id="lastName"
+placeholder="Last Name" required>
+
+<input id="dob" type="date" required>
+
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input id="parent"
+placeholder="Parent/Guardian Name" required>
+
+<input id="phone"
+type="tel"
+placeholder="Parent/Guardian Phone" required>
+
+<input id="address"
+placeholder="Residential Address" required>
+
+<select id="studentClass" required>
+<option value="">Select Class</option>
+<option>Kindergarten</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<button type="submit">Register Student</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Registered Students</h3>
+<div id="studentList">
+No students registered yet.
+</div>
+</div>
+
+</div>
+
+<script>
+let students = [];
+
+document.getElementById("studentForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const student = {
+    id: "LAW-" + Date.now(),
+    firstName: document.getElementById("firstName").value,
+    lastName: document.getElementById("lastName").value,
+    dob: document.getElementById("dob").value,
+    gender: document.getElementById("gender").value,
+    parent: document.getElementById("parent").value,
+    phone: document.getElementById("phone").value,
+    address: document.getElementById("address").value,
+    studentClass: document.getElementById("studentClass").value
+  };
+
+  students.push(student);
+  displayStudents();
+  this.reset();
+});
+
+function displayStudents() {
+  const list = document.getElementById("studentList");
+  list.innerHTML = "";
+
+  students.forEach(student => {
+    const div = document.createElement("div");
+    div.className = "student";
+
+    const name = document.createElement("strong");
+    name.textContent = student.firstName + " " + student.lastName;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Registration No: " + student.id +
+      " | Class: " + student.studentClass;
+
+    div.append(name, details);
+    list.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
