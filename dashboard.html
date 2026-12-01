@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAW Management - Administrator Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+header {
+  background: #12336b;
+  color: white;
+  padding: 20px;
+}
+header h2 { margin: 0; }
+header p { margin-bottom: 0; }
+.container { padding: 20px; }
+.welcome {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #0001;
+}
+.card h3 { color: #12336b; }
+.card p { color: #64748b; }
+button {
+  background: #12336b;
+  color: white;
+  border: none;
+  padding: 11px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:active { background: #2454a0; }
+.notice {
+  background: #e0ecff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>LAW MANAGEMENT</h2>
+  <p>School Administrator Dashboard</p>
+</header>
+
+<div class="container">
+
+  <section class="welcome">
+    <h2>Welcome, School Administrator</h2>
+    <p>Manage your school's operations from one place.</p>
+  </section>
+
+  <h2>Management Center</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Students</h3>
+      <p>Manage student records and accounts.</p>
+      <button onclick="showMessage('Student Management')">Open</button>
+    </div>
+
+    <div class="card">
+      <h3>Teachers</h3>
+      <p>Manage teacher records and accounts.</p>
+      <button onclick="showMessage('Teacher Management')">Open</button>
+    </div>
+
+    <div class="card">
+      <h3>Principal</h3>
+      <p>Manage principal access and oversight.</p>
+      <button onclick="showMessage('Principal Management')">Open</button>
+    </div>
+
+    <div class="card">
+      <h3>Academic Records</h3>
+      <p>Manage classes, subjects and results.</p>
+      <button onclick="showMessage('Academic Records')">Open</button>
+    </div>
+
+    <div class="card">
+      <h3>School Settings</h3>
+      <p>Manage school information and preferences.</p>
+      <button onclick="showMessage('School Settings')">Open</button>
+    </div>
+
+    <div class="card">
+      <h3>Storage Management</h3>
+      <p>Review storage and approve increases.</p>
+      <button onclick="showMessage('Storage Management')">Open</button>
+    </div>
+
+    <div class="card">
+      <h3>Publication Approval</h3>
+      <p>Review and approve school publications.</p>
+      <button onclick="showMessage('Publication Approval')">Open</button>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>Administrator Authority</strong>
+    <p>The school administrator oversees system management and permissions.</p>
+  </div>
+
+  <p id="message"></p>
+
+</div>
+
+<script>
+function showMessage(section) {
+  document.getElementById("message").textContent =
+    section + " will be connected to the database during backend development.";
+}
+</script>
+
+</body>
+</html>
