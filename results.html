@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examination & Results - LAW</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+}
+header {
+  background: #12345a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0002;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.record {
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LAW Management</h2>
+<p>Examination & Results Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Enter Student Results</h3>
+
+<form id="resultForm">
+
+<input id="studentName"
+placeholder="Student Name" required>
+
+<select id="className" required>
+<option value="">Select Class</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<input id="subject"
+placeholder="Subject" required>
+
+<input id="assignment"
+type="number" min="0" max="10"
+placeholder="Assignment (10 marks)" required>
+
+<input id="quiz"
+type="number" min="0" max="10"
+placeholder="Quiz (10 marks)" required>
+
+<input id="midterm"
+type="number" min="0" max="30"
+placeholder="Midterm (30 marks)" required>
+
+<input id="exam"
+type="number" min="0" max="50"
+placeholder="Final Examination (50 marks)" required>
+
+<button type="submit">Calculate & Submit Result</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>Student Results</h3>
+<div id="resultList">
+No results entered yet.
+</div>
+</div>
+
+</div>
+
+<script>
+let results = [];
+
+document.getElementById("resultForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const assignment = Number(
+    document.getElementById("assignment").value
+  );
+  const quiz = Number(
+    document.getElementById("quiz").value
+  );
+  const midterm = Number(
+    document.getElementById("midterm").value
+  );
+  const exam = Number(
+    document.getElementById("exam").value
+  );
+
+  const total = assignment + quiz + midterm + exam;
+
+  let grade;
+  if (total >= 90) grade = "A";
+  else if (total >= 80) grade = "B";
+  else if (total >= 70) grade = "C";
+  else if (total >= 60) grade = "D";
+  else grade = "F";
+
+  const result = {
+    student: document.getElementById("studentName").value,
+    className: document.getElementById("className").value,
+    subject: document.getElementById("subject").value,
+    total: total,
+    grade: grade,
+    status: "Pending Approval"
+  };
+
+  results.push(result);
+  displayResults();
+  this.reset();
+});
+
+function displayResults() {
+  const list = document.getElementById("resultList");
+  list.innerHTML = "";
+
+  results.forEach(result => {
+    const div = document.createElement("div");
+    div.className = "record";
+
+    const heading = document.createElement("strong");
+    heading.textContent = result.student;
+
+    const details = document.createElement("p");
+    details.textContent =
+      result.className + " | " +
+      result.subject + " | Score: " +
+      result.total + "/100 | Grade: " +
+      result.grade;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + result.status;
+
+    div.append(heading, details, status);
+    list.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
