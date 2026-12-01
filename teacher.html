@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAW Management Login</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.login-box {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 85%;
+  max-width: 350px;
+  box-shadow: 0 4px 15px #0002;
+}
+h2 {
+  text-align: center;
+  color: #12345a;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #12345a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+<h2>LAW Management</h2>
+<p>School Management System</p>
+
+<form onsubmit="login(event)">
+<select id="role" required>
+<option value="">Select Account Type</option>
+<option>School Administrator</option>
+<option>Principal</option>
+<option>Teacher</option>
+<option>Student</option>
+</select>
+
+<input type="text" id="username"
+placeholder="Username" required>
+
+<input type="password" id="password"
+placeholder="Password" required>
+
+<button type="submit">Login</button>
+</form>
+<p id="message"></p>
+</div>
+
+<script>
+function login(event) {
+  event.preventDefault();
+  document.getElementById("message").textContent =
+    "Login interface ready. Account authentication will be connected next.";
+}
+</script>
+
+</body>
+</html>
