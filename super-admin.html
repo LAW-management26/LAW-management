@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAW Management | Super Administrator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f5f9;
+  color: #202b3c;
+}
+
+.header {
+  background: #101d35;
+  color: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header h1 {
+  font-size: 20px;
+}
+
+.header small {
+  color: #cbd5e1;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 65px);
+}
+
+.sidebar {
+  width: 245px;
+  background: #172641;
+  color: white;
+  padding: 18px 12px;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  padding: 10px;
+  color: #d4af37;
+  font-size: 13px;
+}
+
+.sidebar button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: white;
+  padding: 13px 12px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background: #d4af37;
+  color: #101d35;
+}
+
+.main {
+  flex: 1;
+  padding: 25px;
+  min-width: 0;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.heading {
+  margin-bottom: 22px;
+}
+
+.heading h2 {
+  font-size: 24px;
+  margin-bottom: 7px;
+}
+
+.heading p {
+  color: #667085;
+  font-size: 14px;
+}
+
+.notice {
+  background: #fff8e6;
+  border-left: 4px solid #d4af37;
+  padding: 13px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px #0000000c;
+  border: 1px solid #e6eaf0;
+}
+
+.card p {
+  color: #667085;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 27px;
+  color: #172641;
+}
+
+.section {
+  background: white;
+  border: 1px solid #e6eaf0;
+  border-radius: 9px;
+  padding: 20px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.section h3 {
+  margin-bottom: 15px;
+  font-size: 17px;
+}
+
+.empty {
+  padding: 22px;
+  background: #f7f8fa;
+  color: #667085;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+th, td {
+  padding: 13px;
+  border-bottom: 1px solid #e6eaf0;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #f5f7fa;
+}
+
+.status {
+  color: #946200;
+  background: #fff2cc;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.menu-button {
+  display: none;
+  border: none;
+  background: #d4af37;
+  color: #101d35;
+  padding: 9px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #667085;
+  font-size: 12px;
+}
+
+@media(max-width: 750px) {
+  .layout {
+    display: block;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+    width: 100%;
+  }
+
+  .sidebar.show {
+    display: block;
+  }
+
+  .main {
+    padding: 16px;
+  }
+
+  .heading h2 {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div>
+    <h1>LAW MANAGEMENT</h1>
+    <small>Super Administrator Control Center</small>
+  </div>
+  <button class="menu-button" onclick="toggleMenu()">☰ Menu</button>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <h3>MAIN CONTROL</h3>
+
+    <button class="active" onclick="showPage('overview', this)">Dashboard Overview</button>
+
+    <button onclick="showPage('applications', this)">School Applications</button>
+
+    <button onclick="showPage('schools', this)">Registered Schools</button>
+
+    <button onclick="showPage('administrators', this)">School Administrators</button>
+
+    <h3>ACADEMIC MANAGEMENT</h3>
+
+    <button onclick="showPage('teachers', this)">Teachers</button>
+
+    <button onclick="showPage('students', this)">Students</button>
+
+    <h3>PLATFORM MANAGEMENT</h3>
+
+    <button onclick="showPage('storage', this)">Storage Management</button>
+
+    <button onclick="showPage('payments', this)">Payments</button>
+
+    <button onclick="showPage('settings', this)">Platform Settings</button>
+  </aside>
+
+  <main class="main">
+
+    <div class="notice">
+      <strong>Development notice:</strong>
+      This is the dashboard interface. Database connections and management actions have not yet been activated. Existing Supabase records remain untouched.
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="panel active" id="overview">
+      <div class="heading">
+        <h2>Dashboard Overview</h2>
+        <p>Central management of all schools on the LAW Management platform.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <p>Registered Schools</p>
+          <h3>—</h3>
+        </div>
+
+        <div class="card">
+          <p>Pending Applications</p>
+          <h3>—</h3>
+        </div>
+
+        <div class="card">
+          <p>School Administrators</p>
+          <h3>—</h3>
+        </div>
+
+        <div class="card">
+          <p>Total Teachers</p>
+          <h3>—</h3>
+        </div>
+
+        <div class="card">
+          <p>Total Students</p>
+          <h3>—</h3>
+        </div>
+
+        <div class="card">
+          <p>Storage Usage</p>
+          <h3>—</h3>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Platform Activity</h3>
+        <div class="empty">
+          School registrations, applications and platform activity will appear here after database integration.
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="panel" id="applications">
+      <div class="heading">
+        <h2>School Applications</h2>
+        <p>Review applications from schools requesting registration.</p>
+      </div>
+
+      <div class="section">
+        <h3>Application Records</h3>
+        <div class="empty">
+          School applications will appear here when connected to the existing database.
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHOOLS -->
+    <section class="panel" id="schools">
+      <div class="heading">
+        <h2>Registered Schools</h2>
+        <p>View and manage schools registered on the platform.</p>
+      </div>
+
+      <div class="section">
+        <h3>School Directory</h3>
+        <div class="empty">
+          Registered school information will be loaded from the existing schools table.
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMINISTRATORS -->
+    <section class="panel" id="administrators">
+      <div class="heading">
+        <h2>School Administrators</h2>
+        <p>Assign and manage one School Administrator for each registered school.</p>
+      </div>
+
+      <div class="section">
+        <h3>Administrator Assignments</h3>
+        <div class="empty">
+          Administrator accounts and school assignments will appear here after database integration.
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHERS -->
+    <section class="panel" id="teachers">
+      <div class="heading">
+        <h2>Teachers</h2>
+        <p>Monitor teachers across all registered schools.</p>
+      </div>
+
+      <div class="section">
+        <h3>Teacher Records</h3>
+        <div class="empty">
+          Teacher records will be loaded from the existing teachers table.
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="panel" id="students">
+      <div class="heading">
+        <h2>Students</h2>
+        <p>Monitor student registrations across all schools.</p>
+      </div>
+
+      <div class="section">
+        <h3>Student Records</h3>
+        <div class="empty">
+          Student records will be loaded from the existing students table.
+        </div>
+      </div>
+    </section>
+
+    <!-- STORAGE -->
+    <section class="panel" id="storage">
+      <div class="heading">
+        <h2>Storage Management</h2>
+        <p>Monitor school storage and requests for additional capacity.</p>
+      </div>
+
+      <div class="section">
+        <h3>Storage Overview</h3>
+        <div class="empty">
+          Storage usage and school storage requests will appear here after implementation.
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section class="panel" id="payments">
+      <div class="heading">
+        <h2>Payments</h2>
+        <p>Monitor payment records across the platform.</p>
+      </div>
+
+      <div class="section">
+        <h3>Payment Records</h3>
+        <div class="empty">
+          Payment information will be loaded from the existing payments table.
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="panel" id="settings">
+      <div class="heading">
+        <h2>Platform Settings</h2>
+        <p>Central platform administration and security controls.</p>
+      </div>
+
+      <div class="section">
+        <h3>Administrator Security</h3>
+        <p>One permanent Super Administrator account is permitted on this platform.</p>
+      </div>
+
+      <div class="section">
+        <h3>School Management Rules</h3>
+        <div class="empty">
+          Platform-wide settings and school access controls will be implemented in a later development phase.
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>System Information</h3>
+        <p>Project: LAW-MANAGEMENT26</p>
+        <p>Database provider: Supabase</p>
+        <p>Platform administrator: Super Administrator</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  LAW Management System © 2026. All rights reserved.
+</footer>
+
+<script>
+function showPage(pageId, button) {
+  const panels = document.querySelectorAll(".panel");
+  const buttons = document.querySelectorAll(".sidebar button");
+
+  panels.forEach(function(panel) {
+    panel.classList.remove("active");
+  });
+
+  buttons.forEach(function(item) {
+    item.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+  button.classList.add("active");
+
+  document.getElementById("sidebar").classList.remove("show");
+}
+
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
