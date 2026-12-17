@@ -70,6 +70,7 @@ button {
   border-radius: 7px;
   font-size: 16px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 button:disabled {
@@ -94,15 +95,12 @@ button:disabled {
 <div class="login-box">
 
 <h1>LAW MANAGEMENT</h1>
-
 <h2>Super Administrator Portal</h2>
-
 <p>Central School Management Platform</p>
 
 <form id="loginForm">
 
 <label for="email">Administrator Email</label>
-
 <input
 id="email"
 type="email"
@@ -112,7 +110,6 @@ autocomplete="username"
 >
 
 <label for="password">Password</label>
-
 <input
 id="password"
 type="password"
@@ -127,11 +124,9 @@ Sign In
 
 </form>
 
-<div id="message" role="status"></div>
+<div id="message" role="status" aria-live="polite"></div>
 
-<p class="footer">
-LAW-MANAGEMENT26
-</p>
+<p class="footer">LAW-MANAGEMENT26</p>
 
 </div>
 
@@ -146,15 +141,20 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 'sb_publishable_oDrHTcGD31cKBOlgNvnQMg_2o7_ftSX';
 
-const supabase = createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-// Enter the email of your existing
-// permanent Super Administrator account.
 const SUPER_ADMIN_EMAIL =
-'williamsjrlawranceannionted8@gmail.com';
+'williamsjrlawranceannionted@gmail.com';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
 
 const form = document.getElementById('loginForm');
 const message = document.getElementById('message');
@@ -167,14 +167,20 @@ form.addEventListener('submit', async (event) => {
   const email = document.getElementById('email')
     .value.trim().toLowerCase();
 
-  const password = document.getElementById('password').value;
+  const password =
+    document.getElementById('password').value;
 
+  button.disabled = true;
   message.style.color = '#12336b';
   message.textContent = 'Verifying administrator credentials...';
 
-  button.disabled = true;
-
   try {
+
+    if (email !== SUPER_ADMIN_EMAIL.toLowerCase()) {
+      throw new Error(
+        'This account is not authorized for the Super Administrator portal.'
+      );
+    }
 
     const { data, error } =
       await supabase.auth.signInWithPassword({
@@ -184,16 +190,6 @@ form.addEventListener('submit', async (event) => {
 
     if (error) throw error;
 
-    if (email !== SUPER_ADMIN_EMAIL.toLowerCase()) {
-
-      await supabase.auth.signOut();
-
-      throw new Error(
-        'This account is not authorized for the Super Administrator portal.'
-      );
-    }
-
-    // Require a server-controlled administrator role.
     if (
       data.user.app_metadata?.platform_role !== 'super_admin'
     ) {
@@ -206,9 +202,8 @@ form.addEventListener('submit', async (event) => {
     }
 
     message.style.color = 'green';
-
     message.textContent =
-      'Authentication successful. Opening dashboard...';
+      'Login successful. Opening dashboard...';
 
     window.location.replace('dashboard.html');
 
@@ -229,4 +224,5 @@ form.addEventListener('submit', async (event) => {
 
 </body>
 </html>
+
 
