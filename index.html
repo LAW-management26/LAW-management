@@ -1,77 +1,245 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LAW Management System</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #172554;
-    }
-    header {
-      background: #12336b;
-      color: white;
-      padding: 25px;
-      text-align: center;
-    }
-    main {
-      padding: 25px;
-      text-align: center;
-    }
-    .welcome {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      max-width: 600px;
-      margin: 25px auto;
-      box-shadow: 0 2px 8px #0002;
-    }
-    .modules {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 15px;
-      max-width: 800px;
-      margin: auto;
-    }
-    .module {
-      background: white;
-      padding: 22px 10px;
-      border-radius: 10px;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LAW Management | School Management Platform</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #172554;
+}
+
+header {
+  background: #102e62;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+nav {
+  background: #0b2148;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #12336b, #2464a5);
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.hero h2 {
+  font-size: 30px;
+}
+
+.hero p {
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  background: #e6b94c;
+  color: #102e62;
+  padding: 14px 25px;
+  margin-top: 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 35px 18px;
+  text-align: center;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.module {
+  background: white;
+  padding: 25px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0001;
+  font-weight: bold;
+}
+
+.module p {
+  font-weight: normal;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.school-info {
+  background: white;
+  padding: 30px 18px;
+}
+
+footer {
+  background: #102e62;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media(max-width: 500px) {
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 6px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>LAW MANAGEMENT</h1>
-    <p>School Management System</p>
-  </header>
 
-  <main>
-    <section class="welcome">
-      <h2>Welcome to LAW Management</h2>
-      <p>One platform for managing your school.</p>
-    </section>
+<header>
+  <h1>LAW MANAGEMENT</h1>
+  <p>Smart School Management Platform</p>
+</header>
 
-    <h2>Management Modules</h2>
-    <div class="modules">
-      <div class="module">Students</div>
-      <div class="module">Teachers</div>
-      <div class="module">Administration</div>
-      <div class="module">Attendance</div>
-      <div class="module">Examinations</div>
-      <div class="module">Academic Records</div>
-    </div>
-  </main>
-<div style="text-align:center;padding:30px;">
-<h2>LAW Management Login</h2>
-<a href="login.html" style="display:inline-block;background:#12345a;color:white;padding:15px 35px;text-decoration:none;border-radius:8px;font-weight:bold;">
-LOGIN TO YOUR ACCOUNT
-</a>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="login.html">Login</a>
+</nav>
+
+<div class="hero" id="home">
+  <h2>Welcome to LAW Management</h2>
+
+  <p>
+    One central platform connecting schools,
+    administrators, teachers, students and parents.
+  </p>
+
+  <a href="login.html" class="btn">
+    ACCESS YOUR ACCOUNT
+  </a>
 </div>
+
+<section id="about">
+  <div class="container">
+    <h2>About LAW Management</h2>
+
+    <p>
+      LAW Management is a multi-school management
+      platform designed to make school administration,
+      teaching, learning and academic record management
+      easier and more efficient.
+    </p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2>Our Management Modules</h2>
+
+    <div class="modules">
+
+      <div class="module">
+        Students
+        <p>Student information and records</p>
+      </div>
+
+      <div class="module">
+        Teachers
+        <p>Teacher accounts and assignments</p>
+      </div>
+
+      <div class="module">
+        Administration
+        <p>School administration and management</p>
+      </div>
+
+      <div class="module">
+        Attendance
+        <p>Student and staff attendance</p>
+      </div>
+
+      <div class="module">
+        Examinations
+        <p>Tests, examinations and results</p>
+      </div>
+
+      <div class="module">
+        Report Cards
+        <p>Academic reports and transcripts</p>
+      </div>
+
+      <div class="module">
+        Online Library
+        <p>Digital educational resources</p>
+      </div>
+
+      <div class="module">
+        Parent Portal
+        <p>Student progress and school information</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="school-info">
+  <div class="container">
+    <h2>For Schools</h2>
+
+    <p>
+      Every registered school will have its own
+      dedicated website and secure management portal,
+      connected to the central LAW Management platform.
+    </p>
+
+    <p>
+      Schools will manage their own students,
+      teachers, staff and academic activities.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <h3>LAW MANAGEMENT</h3>
+  <p>Connecting Schools. Improving Education.</p>
+  <p>© 2026 LAW Management. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>
