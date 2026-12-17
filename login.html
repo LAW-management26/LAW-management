@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAW Management - Login</title>
+<title>LAW Management - Super Administrator</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -17,33 +19,51 @@ body {
   justify-content: center;
   padding: 20px;
 }
+
 .login-box {
   background: white;
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
   padding: 30px;
   border-radius: 14px;
   box-shadow: 0 5px 20px #0002;
 }
-h1 { text-align: center; color: #12336b; }
-p { text-align: center; color: #64748b; }
+
+h1 {
+  text-align: center;
+  color: #12336b;
+}
+
+h2 {
+  text-align: center;
+  color: #334155;
+  font-size: 18px;
+}
+
+p {
+  text-align: center;
+  color: #64748b;
+}
+
 label {
   display: block;
-  margin-top: 18px;
+  margin-top: 20px;
   font-weight: bold;
 }
-input, select {
+
+input {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   margin-top: 8px;
   border: 1px solid #cbd5e1;
   border-radius: 7px;
   font-size: 16px;
 }
+
 button {
   width: 100%;
   padding: 14px;
-  margin-top: 24px;
+  margin-top: 25px;
   background: #12336b;
   color: white;
   border: none;
@@ -51,44 +71,72 @@ button {
   font-size: 16px;
   font-weight: bold;
 }
+
+button:disabled {
+  opacity: 0.6;
+}
+
 #message {
   margin-top: 18px;
   text-align: center;
   overflow-wrap: anywhere;
 }
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+}
 </style>
 </head>
+
 <body>
 
 <div class="login-box">
+
 <h1>LAW MANAGEMENT</h1>
-<p>School Management System</p>
+
+<h2>Super Administrator Portal</h2>
+
+<p>Central School Management Platform</p>
 
 <form id="loginForm">
-<label for="role">Select Account Type</label>
-<select id="role" required>
-<option value="">Choose account type</option>
-<option value="administrator">School Administrator</option>
-<option value="principal">Principal</option>
-<option value="teacher">Teacher</option>
-<option value="student">Student</option>
-</select>
 
-<label for="email">Email Address</label>
-<input id="email" type="email"
-placeholder="Enter email address" required>
+<label for="email">Administrator Email</label>
+
+<input
+id="email"
+type="email"
+placeholder="Enter your registered email"
+required
+autocomplete="username"
+>
 
 <label for="password">Password</label>
-<input id="password" type="password"
-placeholder="Enter password" required>
 
-<button id="loginButton" type="submit">Sign In</button>
+<input
+id="password"
+type="password"
+placeholder="Enter your password"
+required
+autocomplete="current-password"
+>
+
+<button id="loginButton" type="submit">
+Sign In
+</button>
+
 </form>
 
 <div id="message" role="status"></div>
+
+<p class="footer">
+LAW-MANAGEMENT26
+</p>
+
 </div>
 
 <script type="module">
+
 import { createClient } from
 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -103,40 +151,82 @@ SUPABASE_URL,
 SUPABASE_KEY
 );
 
+// Enter the email of your existing
+// permanent Super Administrator account.
+const SUPER_ADMIN_EMAIL =
+'REPLACE_WITH_YOUR_EXISTING_ADMIN_EMAIL';
+
 const form = document.getElementById('loginForm');
 const message = document.getElementById('message');
 const button = document.getElementById('loginButton');
 
 form.addEventListener('submit', async (event) => {
-event.preventDefault();
 
-const email = document.getElementById('email').value.trim();
-const password = document.getElementById('password').value;
+  event.preventDefault();
 
-message.style.color = '#12336b';
-message.textContent = 'Signing in...';
-button.disabled = true;
+  const email = document.getElementById('email')
+    .value.trim().toLowerCase();
 
-try {
-const { data, error } = await supabase.auth.signInWithPassword({
-email,
-password
+  const password = document.getElementById('password').value;
+
+  message.style.color = '#12336b';
+  message.textContent = 'Verifying administrator credentials...';
+
+  button.disabled = true;
+
+  try {
+
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    if (email !== SUPER_ADMIN_EMAIL.toLowerCase()) {
+
+      await supabase.auth.signOut();
+
+      throw new Error(
+        'This account is not authorized for the Super Administrator portal.'
+      );
+    }
+
+    // Require a server-controlled administrator role.
+    if (
+      data.user.app_metadata?.platform_role !== 'super_admin'
+    ) {
+
+      await supabase.auth.signOut();
+
+      throw new Error(
+        'Super Administrator authorization has not yet been configured.'
+      );
+    }
+
+    message.style.color = 'green';
+
+    message.textContent =
+      'Authentication successful. Opening dashboard...';
+
+    window.location.replace('dashboard.html');
+
+  } catch (error) {
+
+    message.style.color = '#b91c1c';
+    message.textContent = error.message;
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
 });
 
-if (error) throw error;
-
-message.style.color = 'green';
-message.textContent =
-'Login successful. Account verification and dashboard setup are still required.';
-
-} catch (error) {
-message.style.color = '#b91c1c';
-message.textContent = error.message;
-} finally {
-button.disabled = false;
-}
-});
 </script>
 
 </body>
 </html>
+
