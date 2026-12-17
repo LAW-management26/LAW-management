@@ -4,173 +4,350 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAW Management - Administrator Dashboard</title>
+
+<title>LAW Management - Super Administrator</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f1f5f9;
   color: #172554;
 }
+
 header {
   background: #12336b;
   color: white;
   padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-header h2 { margin: 0; }
-header p { margin-bottom: 0; }
-.container { padding: 20px; }
+
+header h2 {
+  margin: 0;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+.logout {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
 .welcome {
   background: white;
-  padding: 20px;
+  padding: 22px;
   border-radius: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
+
+.welcome h2 {
+  color: #12336b;
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
   gap: 15px;
 }
+
 .card {
   background: white;
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 2px 6px #0001;
 }
-.card h3 { color: #12336b; }
-.card p { color: #64748b; }
-button {
+
+.card h3 {
+  color: #12336b;
+  margin-top: 0;
+}
+
+.card p {
+  color: #64748b;
+  min-height: 42px;
+  line-height: 1.5;
+}
+
+.card button {
   background: #12336b;
   color: white;
   border: none;
-  padding: 11px 15px;
+  padding: 12px 16px;
   border-radius: 6px;
   cursor: pointer;
+  width: 100%;
+  font-weight: bold;
 }
-button:active { background: #2454a0; }
+
+.card button:hover {
+  background: #2454a0;
+}
+
 .notice {
   background: #e0ecff;
-  padding: 15px;
+  padding: 18px;
   border-radius: 8px;
+  margin-top: 22px;
+}
+
+#message {
   margin-top: 20px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  text-align: center;
+  color: #64748b;
+  margin-top: 35px;
+  padding-bottom: 20px;
+}
+
+button:disabled {
+  opacity: 0.6;
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h2>LAW MANAGEMENT</h2>
-  <p>School Administrator Dashboard</p>
+  <div>
+    <h2>LAW MANAGEMENT</h2>
+    <p>Central Platform Administration</p>
+  </div>
+
+  <button class="logout" id="logoutButton">
+    Sign Out
+  </button>
 </header>
 
-<div class="container">
+<main class="container">
 
   <section class="welcome">
-    <h2>Welcome, School Administrator</h2>
-    <p>Manage your school's operations from one place.</p>
+    <h2>Welcome, Super Administrator</h2>
+    <p>
+      Manage and oversee the entire LAW Management
+      school management platform.
+    </p>
+    <p id="adminEmail">Verifying administrator...</p>
   </section>
 
-  <h2>Management Center</h2>
+  <h2>Platform Overview</h2>
 
   <div class="grid">
 
     <div class="card">
-      <h3>Students</h3>
-      <p>Manage student records and accounts.</p>
-      <button onclick="showMessage('Student Management')">Open</button>
+      <h3>School Applications</h3>
+      <p>Review applications from schools seeking registration.</p>
+      <button onclick="showMessage('School Applications')">
+        Open
+      </button>
     </div>
 
     <div class="card">
-      <h3>Teachers</h3>
-      <p>Manage teacher records and accounts.</p>
-      <button onclick="showMessage('Teacher Management')">Open</button>
+      <h3>Registered Schools</h3>
+      <p>View and oversee schools registered on the platform.</p>
+      <button onclick="showMessage('Registered Schools')">
+        Open
+      </button>
     </div>
 
     <div class="card">
-      <h3>Principal</h3>
-      <p>Manage principal access and oversight.</p>
-      <button onclick="showMessage('Principal Management')">Open</button>
+      <h3>School Administrators</h3>
+      <p>Assign and oversee administrators for approved schools.</p>
+      <button onclick="showMessage('School Administrators')">
+        Open
+      </button>
     </div>
 
     <div class="card">
-      <h3>Academic Records</h3>
-      <p>Manage classes, subjects and results.</p>
-      <button onclick="showMessage('Academic Records')">Open</button>
-    </div>
-
-    <div class="card">
-      <h3>School Settings</h3>
-      <p>Manage school information and preferences.</p>
-      <button onclick="showMessage('School Settings')">Open</button>
+      <h3>Platform Users</h3>
+      <p>Oversee platform accounts, roles and access permissions.</p>
+      <button onclick="showMessage('Platform Users')">
+        Open
+      </button>
     </div>
 
     <div class="card">
       <h3>Storage Management</h3>
-      <p>Review storage and approve increases.</p>
-      <button onclick="showMessage('Storage Management')">Open</button>
+      <p>Review school storage usage and increase requests.</p>
+      <button onclick="showMessage('Storage Management')">
+        Open
+      </button>
     </div>
 
     <div class="card">
-      <h3>Publication Approval</h3>
-      <p>Review and approve school publications.</p>
-      <button onclick="showMessage('Publication Approval')">Open</button>
+      <h3>Platform Reports</h3>
+      <p>Review platform-wide activity and school reports.</p>
+      <button onclick="showMessage('Platform Reports')">
+        Open
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>System Settings</h3>
+      <p>Manage central platform configuration and settings.</p>
+      <button onclick="showMessage('System Settings')">
+        Open
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Security and Access</h3>
+      <p>Oversee platform security and access controls.</p>
+      <button onclick="showMessage('Security and Access')">
+        Open
+      </button>
     </div>
 
   </div>
 
-  <div class="notice">
-    <strong>Administrator Authority</strong>
-    <p>The school administrator oversees system management and permissions.</p>
+  <section class="notice">
+    <strong>Super Administrator Authority</strong>
+    <p>
+      This is the central administration portal.
+      School administrators manage only their assigned schools.
+      Principals have view-only access according to their permissions.
+    </p>
+  </section>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <div class="footer">
+    LAW-MANAGEMENT26
+    <p>Central School Management Platform</p>
   </div>
 
-  <p id="message"></p>
+</main>
 
-</div>
+<script type="module">
 
-<script>
-function showMessage(section) {
-  document.getElementById("message").textContent =
-    section + " will be connected to the database during backend development.";
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL =
+'https://bwxzymsegdyiypvburbz.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_oDrHTcGD31cKBOlgNvnQMg_2o7_ftSX';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const message = document.getElementById('message');
+const adminEmail = document.getElementById('adminEmail');
+const logoutButton = document.getElementById('logoutButton');
+
+async function verifyAdministrator() {
+
+  try {
+
+    const { data, error } =
+      await supabase.auth.getSession();
+
+    if (error) throw error;
+
+    const session = data.session;
+
+    if (!session) {
+      window.location.replace('login.html');
+      return;
+    }
+
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError) throw userError;
+
+    const user = userData.user;
+
+    if (
+      !user ||
+      user.app_metadata?.platform_role !== 'super_admin'
+    ) {
+
+      await supabase.auth.signOut();
+
+      window.location.replace('login.html');
+      return;
+    }
+
+    adminEmail.textContent =
+      'Administrator: ' + user.email;
+
+    message.style.color = 'green';
+
+    message.textContent =
+      'Administrator authentication verified.';
+
+  } catch (error) {
+
+    message.style.color = '#b91c1c';
+    message.textContent = error.message;
+
+  }
 }
+
+window.showMessage = function(section) {
+
+  message.style.color = '#12336b';
+
+  message.textContent =
+    section +
+    ' is awaiting its database connection.';
+
+};
+
+logoutButton.addEventListener('click', async () => {
+
+  logoutButton.disabled = true;
+
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+
+    message.style.color = '#b91c1c';
+    message.textContent = error.message;
+    logoutButton.disabled = false;
+    return;
+
+  }
+
+  window.location.replace('login.html');
+
+});
+
+verifyAdministrator();
+
 </script>
+
 </body>
-<section style="padding:20px;font-family:Arial,sans-serif;">
-<h2>School Management Modules</h2>
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
-
-<a href="classes.html">Classes Management</a>
-<a href="subjects.html">Subjects Management</a>
-<a href="registration.html">Student Registration</a>
-<a href="teacher-registration.html">Teacher Registration</a>
-<a href="attendance.html">Attendance</a>
-<a href="results.html">Examination Results</a>
-<a href="fees.html">Fees Management</a>
-<a href="timetable.html">School Timetable</a>
-<a href="announcements.html">Announcements</a>
-<a href="library.html">Library Management</a>
-<a href="staff.html">Staff Management</a>
-<a href="parents.html">Parents and Guardians</a>
-<a href="discipline.html">Student Discipline</a>
-<a href="calendar.html">School Calendar</a>
-<a href="reports.html">School Reports</a>
-
-</div>
-</section>
-<style>
-section a{
-display:block;
-padding:14px;
-background:#12345a;
-color:white;
-text-decoration:none;
-border-radius:7px;
-text-align:center;
-font-weight:bold;
-}
-section a:hover{
-background:#1c527f;
-}
-</style>
 </html>
+
