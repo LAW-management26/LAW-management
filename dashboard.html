@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +9,7 @@
 <title>LAW Management - Super Administrator</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -30,23 +29,18 @@ header {
   gap: 12px;
 }
 
-header h2 {
-  margin: 0;
-}
+header h2, header p { margin: 0; }
+header p { margin-top: 7px; }
 
-header p {
-  margin-bottom: 0;
-}
-
-.logout {
-  background: #dc2626;
-  color: white;
-  border: none;
-  padding: 12px 16px;
-  border-radius: 7px;
-  font-weight: bold;
+button {
   cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-weight: bold;
 }
+
+.logout { background: #dc2626; color: white; }
 
 .container {
   padding: 20px;
@@ -54,69 +48,72 @@ header p {
   margin: auto;
 }
 
-.welcome {
-  background: white;
-  padding: 22px;
-  border-radius: 10px;
-  margin-bottom: 22px;
-}
-
-.welcome h2 {
-  color: #12336b;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(220px, 1fr)
-  );
-  gap: 15px;
-}
-
-.card {
+.welcome, .card, .section-panel, .notice {
   background: white;
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 2px 6px #0001;
 }
 
-.card h3 {
-  color: #12336b;
-  margin-top: 0;
+.welcome { margin-bottom: 22px; }
+
+h2, h3 { color: #12336b; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
 }
 
 .card p {
   color: #64748b;
-  min-height: 42px;
   line-height: 1.5;
+  min-height: 42px;
 }
 
-.card button {
+.open-button {
   background: #12336b;
   color: white;
-  border: none;
-  padding: 12px 16px;
-  border-radius: 6px;
-  cursor: pointer;
   width: 100%;
-  font-weight: bold;
 }
 
-.card button:hover {
+.open-button:hover, .back-button:hover {
   background: #2454a0;
+}
+
+.back-button {
+  background: #12336b;
+  color: white;
+  margin-bottom: 18px;
+}
+
+.section-panel { margin-top: 15px; }
+
+.stat {
+  background: #eff6ff;
+  padding: 17px;
+  border-radius: 8px;
+}
+
+.stat p { margin-bottom: 0; color: #64748b; }
+
+.status {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 13px;
 }
 
 .notice {
   background: #e0ecff;
-  padding: 18px;
-  border-radius: 8px;
   margin-top: 22px;
+  box-shadow: none;
 }
 
 #message {
-  margin-top: 20px;
-  padding: 12px;
+  margin-top: 18px;
   overflow-wrap: anywhere;
 }
 
@@ -127,9 +124,7 @@ header p {
   padding-bottom: 20px;
 }
 
-button:disabled {
-  opacity: 0.6;
-}
+[hidden] { display: none !important; }
 </style>
 </head>
 
@@ -140,108 +135,107 @@ button:disabled {
     <h2>LAW MANAGEMENT</h2>
     <p>Central Platform Administration</p>
   </div>
-
-  <button class="logout" id="logoutButton">
-    Sign Out
-  </button>
+  <button class="logout" id="logoutButton">Sign Out</button>
 </header>
 
 <main class="container">
 
-  <section class="welcome">
-    <h2>Welcome, Super Administrator</h2>
-    <p>
-      Manage and oversee the entire LAW Management
-      school management platform.
-    </p>
-    <p id="adminEmail">Verifying administrator...</p>
-  </section>
+<section class="welcome">
+  <h2>Welcome, Super Administrator</h2>
+  <p>Manage and oversee the entire LAW Management school management platform.</p>
+  <p id="adminEmail">Verifying administrator...</p>
+</section>
 
-  <h2>Platform Overview</h2>
+<!-- MAIN DASHBOARD -->
+<div id="dashboardHome">
 
-  <div class="grid">
+<h2>Platform Overview</h2>
 
-    <div class="card">
-      <h3>School Applications</h3>
-      <p>Review applications from schools seeking registration.</p>
-      <button onclick="showMessage('School Applications')">
-        Open
-      </button>
-    </div>
+<div class="grid" id="menuGrid">
 
-    <div class="card">
-      <h3>Registered Schools</h3>
-      <p>View and oversee schools registered on the platform.</p>
-      <button onclick="showMessage('Registered Schools')">
-        Open
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>School Administrators</h3>
-      <p>Assign and oversee administrators for approved schools.</p>
-      <button onclick="showMessage('School Administrators')">
-        Open
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>Platform Users</h3>
-      <p>Oversee platform accounts, roles and access permissions.</p>
-      <button onclick="showMessage('Platform Users')">
-        Open
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>Storage Management</h3>
-      <p>Review school storage usage and increase requests.</p>
-      <button onclick="showMessage('Storage Management')">
-        Open
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>Platform Reports</h3>
-      <p>Review platform-wide activity and school reports.</p>
-      <button onclick="showMessage('Platform Reports')">
-        Open
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>System Settings</h3>
-      <p>Manage central platform configuration and settings.</p>
-      <button onclick="showMessage('System Settings')">
-        Open
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>Security and Access</h3>
-      <p>Oversee platform security and access controls.</p>
-      <button onclick="showMessage('Security and Access')">
-        Open
-      </button>
-    </div>
-
+  <div class="card">
+    <h3>School Applications</h3>
+    <p>Review applications from schools seeking registration.</p>
+    <button class="open-button" data-section="applications">Open</button>
   </div>
 
-  <section class="notice">
-    <strong>Super Administrator Authority</strong>
-    <p>
-      This is the central administration portal.
-      School administrators manage only their assigned schools.
-      Principals have view-only access according to their permissions.
-    </p>
-  </section>
-
-  <p id="message" role="status" aria-live="polite"></p>
-
-  <div class="footer">
-    LAW-MANAGEMENT26
-    <p>Central School Management Platform</p>
+  <div class="card">
+    <h3>Registered Schools</h3>
+    <p>View and oversee schools registered on the platform.</p>
+    <button class="open-button" data-section="schools">Open</button>
   </div>
+
+  <div class="card">
+    <h3>School Administrators</h3>
+    <p>Assign and oversee administrators for approved schools.</p>
+    <button class="open-button" data-section="administrators">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>Platform Users</h3>
+    <p>Oversee platform accounts, roles and access permissions.</p>
+    <button class="open-button" data-section="users">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>Storage Management</h3>
+    <p>Review school storage usage and increase requests.</p>
+    <button class="open-button" data-section="storage">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>Platform Reports</h3>
+    <p>Review platform-wide activity and school reports.</p>
+    <button class="open-button" data-section="reports">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>System Settings</h3>
+    <p>Manage central platform configuration and settings.</p>
+    <button class="open-button" data-section="settings">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>Security and Access</h3>
+    <p>Oversee platform security and access controls.</p>
+    <button class="open-button" data-section="security">Open</button>
+  </div>
+
+</div>
+
+<section class="notice">
+  <strong>Super Administrator Authority</strong>
+  <p>
+    This is the central administration portal.
+    School administrators manage only their assigned schools.
+    Principals have view-only access according to their permissions.
+  </p>
+</section>
+
+</div>
+
+<!-- SECTION DISPLAY -->
+<section id="sectionView" hidden>
+
+<button class="back-button" id="backButton">
+  ← Back to Dashboard
+</button>
+
+<div class="section-panel">
+  <h2 id="sectionTitle"></h2>
+  <p id="sectionDescription"></p>
+
+  <div id="sectionContent"></div>
+</div>
+
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  LAW-MANAGEMENT26
+  <p>Central School Management Platform</p>
+</div>
 
 </main>
 
@@ -264,6 +258,164 @@ const supabase = createClient(
 const message = document.getElementById('message');
 const adminEmail = document.getElementById('adminEmail');
 const logoutButton = document.getElementById('logoutButton');
+
+const dashboardHome = document.getElementById('dashboardHome');
+const sectionView = document.getElementById('sectionView');
+
+const sectionTitle = document.getElementById('sectionTitle');
+const sectionDescription = document.getElementById('sectionDescription');
+const sectionContent = document.getElementById('sectionContent');
+
+const sections = {
+
+  applications: {
+    title: 'School Applications',
+    description: 'Review and manage applications from schools seeking registration.',
+    features: [
+      'View submitted school applications',
+      'Review school information and documents',
+      'Approve or reject applications',
+      'Track application status'
+    ]
+  },
+
+  schools: {
+    title: 'Registered Schools',
+    description: 'Manage schools approved to use LAW-MANAGEMENT26.',
+    features: [
+      'View registered schools',
+      'View individual school information',
+      'Monitor school status',
+      'View school registration details'
+    ]
+  },
+
+  administrators: {
+    title: 'School Administrators',
+    description: 'Manage administrator assignments for approved schools.',
+    features: [
+      'View school administrators',
+      'Assign an administrator to an approved school',
+      'Review administrator information',
+      'Manage administrator access'
+    ]
+  },
+
+  users: {
+    title: 'Platform Users',
+    description: 'Oversee platform accounts, roles and access permissions.',
+    features: [
+      'View platform user accounts',
+      'Review assigned roles',
+      'Monitor account access',
+      'Manage authorized user permissions'
+    ]
+  },
+
+  storage: {
+    title: 'Storage Management',
+    description: 'Monitor school storage and review storage increase requests.',
+    features: [
+      'View school storage usage',
+      'Monitor storage limits',
+      'Review storage increase requests',
+      'Approve or reject authorized requests'
+    ]
+  },
+
+  reports: {
+    title: 'Platform Reports',
+    description: 'Review platform-wide activity and school reports.',
+    features: [
+      'View school statistics',
+      'Review student and teacher totals',
+      'Monitor platform activity',
+      'Generate platform reports'
+    ]
+  },
+
+  settings: {
+    title: 'System Settings',
+    description: 'Manage central LAW-MANAGEMENT26 platform configuration.',
+    features: [
+      'Platform configuration',
+      'Academic platform settings',
+      'Central announcements',
+      'Platform-wide preferences'
+    ]
+  },
+
+  security: {
+    title: 'Security and Access',
+    description: 'Oversee platform security and access controls.',
+    features: [
+      'Review platform access permissions',
+      'Monitor account security',
+      'Review administrative activities',
+      'Protect school data separation'
+    ]
+  }
+
+};
+
+function openSection(key) {
+
+  const section = sections[key];
+
+  if (!section) return;
+
+  sectionTitle.textContent = section.title;
+  sectionDescription.textContent = section.description;
+
+  sectionContent.replaceChildren();
+
+  const status = document.createElement('p');
+  status.className = 'status';
+  status.textContent = 'Database integration pending';
+
+  sectionContent.appendChild(status);
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'Planned management functions';
+  sectionContent.appendChild(heading);
+
+  const list = document.createElement('ul');
+
+  section.features.forEach(feature => {
+    const item = document.createElement('li');
+    item.textContent = feature;
+    item.style.marginBottom = '12px';
+    list.appendChild(item);
+  });
+
+  sectionContent.appendChild(list);
+
+  dashboardHome.hidden = true;
+  sectionView.hidden = false;
+
+  message.textContent = '';
+
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('[data-section]').forEach(button => {
+
+  button.addEventListener('click', () => {
+    openSection(button.dataset.section);
+  });
+
+});
+
+document.getElementById('backButton').addEventListener('click', () => {
+
+  sectionView.hidden = true;
+  dashboardHome.hidden = false;
+
+  message.textContent = '';
+
+  window.scrollTo(0, 0);
+
+});
 
 async function verifyAdministrator() {
 
@@ -313,17 +465,8 @@ async function verifyAdministrator() {
     message.textContent = error.message;
 
   }
+
 }
-
-window.showMessage = function(section) {
-
-  message.style.color = '#12336b';
-
-  message.textContent =
-    section +
-    ' is awaiting its database connection.';
-
-};
 
 logoutButton.addEventListener('click', async () => {
 
@@ -335,6 +478,7 @@ logoutButton.addEventListener('click', async () => {
 
     message.style.color = '#b91c1c';
     message.textContent = error.message;
+
     logoutButton.disabled = false;
     return;
 
@@ -350,4 +494,3 @@ verifyAdministrator();
 
 </body>
 </html>
-
